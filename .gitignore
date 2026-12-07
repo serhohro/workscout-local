@@ -1,0 +1,17 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+env/
+.env
+
+# Local database and AI local folders
+anythingllm/
+anythingllm_data/
+ollama/
+models/
+installer_data/
+
+# Generated reports & logs
+reports/
+*.log
