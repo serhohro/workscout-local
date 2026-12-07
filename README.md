@@ -26,7 +26,7 @@ A fully offline, privacy-first automated pipeline designed to search, evaluate, 
 
 ## 🚀 Quick Start Guide
 
-📺 **Video Demonstration:** Watch how the pipeline works on [YouTube]https://youtu.be/tjVa1oLtWTs.
+📺 Video Demonstration: Watch how the pipeline works on [YouTube](https://youtu.be/tjVa1oLtWTs).
 
 ### Prerequisites
 - Windows 10/11 (64-bit)
