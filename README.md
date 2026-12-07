@@ -1,4 +1,5 @@
 # Automated Tech Job Search & Analysis Pipeline (Python + AnythingLLM + Ollama)
+> **Author & Maintainer:** **serhohro**
 
 A fully offline, privacy-first automated pipeline designed to search, evaluate, and report on technical job openings (Data Analyst, AI Data Analyst, Analytics Engineer, Python Developer, DevOps) in Hamburg. This system integrates the **Ollama** engine, **AnythingLLM** API, and local Python automation scripts to parse listings, generate structured markdown reports with direct links, and evaluate compatibility.
 
