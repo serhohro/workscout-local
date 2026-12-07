@@ -121,6 +121,7 @@ This development is tailored specifically for **IT professionals (Data Analyst, 
 - **Modular Batch Architecture:** Clear division into execution stages (`[1/5]` to `[5/5]`) allows flexible task monitoring in the terminal and ensures full autonomy of the process from start to finish.
 
 ## 🛡️ License & Attributions
-- **Ollama:** Open-source under MIT License.
-- **AnythingLLM:** Developed by Mintplex Labs Inc.
-- **Qwen-Coder:** Alibaba Cloud (Apache 2.0 / Qwen Research License).
+This project utilizes the following open-source and proprietary tools:
+- **Ollama** (Engine) — Licensed under the [MIT License](https://github.com/ollama/ollama/blob/main/LICENSE).
+- **AnythingLLM** (API & RAG Architecture) — Developed by **Mintplex Labs Inc.**
+- **Qwen-Coder** (LLM Weights) — Developed by **Alibaba Cloud** under the Apache 2.0 / Qwen Research License.
