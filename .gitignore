@@ -1,17 +1,31 @@
-# Python cache & virtual environments
+# Python cache & environments
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
+.venv/
 venv/
 env/
+
+# Environment variables & secrets
 .env
 
-# Local database and AI local folders
+# Local AI runtimes, models, installer & workspace data
 anythingllm/
 anythingllm_data/
-ollama/
-models/
 installer_data/
+jgbc/
+models/
+ollama/
 
-# Generated reports & logs
+# Generated job reports & CSV dumps
 reports/
-*.log
+*.csv
+
+# OS & editor artifacts
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+~$*

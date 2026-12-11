@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkScout Local Council — Global Career Navigator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --bg-color: #060b14;
+            --neon-blue: #00f3ff;
+            --neon-gold: #ffd166;
+            --neon-purple: #bc13fe;
+            --neon-green: #00ff88;
+            --neon-orange: #ff9900;
+            --neon-red: #ff3366;
+            --text-main: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 50% 25%, rgba(14, 34, 68, 0.85) 0%, #060b14 70%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+        }
+
+        .bg-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+            height: 1px;
+            width: 100%;
+            animation: moveLine 10s linear infinite;
+        }
+
+        @keyframes moveLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* ==================== HERO SECTION (ЗАСТАВКА) ==================== */
+        #hero-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 32px 40px 42px;
+            background:
+                radial-gradient(circle at 50% 48%, rgba(0, 195, 255, 0.14) 0%, transparent 52%),
+                radial-gradient(circle at 38% 48%, rgba(255, 209, 102, 0.06) 0%, transparent 40%),
+                linear-gradient(180deg, #040912 0%, #081326 52%, #040912 100%);
+            z-index: 100;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            overflow: hidden;
+        }
+
+        #hero-section.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .hero-topbar {
+            width: 100%;
+            max-width: 1320px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #22d3ee;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.18), rgba(6, 11, 20, 0.92));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+        }
+
+        .brand-name {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #f8fafc;
+        }
+
+        .hero-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1280px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cyber-backdrop {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            max-height: 540px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .spin-slow {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: spinClockwise 34s linear infinite;
+        }
+
+        @keyframes spinClockwise {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .globe-centerpiece {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+        }
+
+        .magnifier-ring {
+            position: absolute;
+            width: 244px;
+            height: 244px;
+            border-radius: 50%;
+            border: 4px solid #f5c451;
+            box-shadow:
+                0 0 22px rgba(245, 196, 81, 0.45),
+                0 0 36px rgba(0, 243, 255, 0.28),
+                inset 0 0 18px rgba(0, 243, 255, 0.45);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .magnifier-ring::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(56, 189, 248, 0.65);
+            pointer-events: none;
+        }
+
+        .magnifier-handle {
+            position: absolute;
+            width: 18px;
+            height: 82px;
+            background: linear-gradient(90deg, #16324f 0%, #38bdf8 45%, #0b192c 100%);
+            border: 2px solid #f5c451;
+            border-radius: 4px 4px 10px 10px;
+            bottom: -44px;
+            right: -12px;
+            transform: rotate(-42deg);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75), 0 0 14px rgba(245, 196, 81, 0.25);
+            z-index: 5;
+        }
+
+        #globeCanvas {
+            width: 226px;
+            height: 226px;
+            border-radius: 50%;
+            box-shadow: 0 0 42px rgba(0, 195, 255, 0.45);
+            z-index: 5;
+        }
+
+        .hero-title-block {
+            position: absolute;
+            right: 5%;
+            top: 15%;
+            text-align: left;
+            z-index: 8;
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #c8f5ff 0%, #29b6f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 16px rgba(41, 182, 246, 0.35));
+        }
+
+        .hero-title span {
+            display: block;
+            padding-left: 54px;
+        }
+
+        .hero-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+            gap: 8px;
+        }
+
+        .hero-subtitle-main {
+            font-size: clamp(1rem, 1.45vw, 1.3rem);
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            color: #e2e8f0;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle-tech {
+            font-size: clamp(0.76rem, 1vw, 0.92rem);
+            font-weight: 400;
+            color: #94a3b8;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle-tech strong {
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        .start-btn {
+            position: relative;
+            padding: 14px 66px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(90deg, rgba(0, 168, 255, 0.22), rgba(245, 196, 81, 0.16));
+            border: 2px solid transparent;
+            border-radius: 50px;
+            background-clip: padding-box;
+            cursor: pointer;
+            box-shadow:
+                0 0 26px rgba(0, 243, 255, 0.3),
+                inset 0 0 16px rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50px;
+            padding: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-gold));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow:
+                0 0 40px rgba(0, 243, 255, 0.55),
+                0 0 22px rgba(245, 196, 81, 0.35);
+        }
+
+        @media (max-width: 960px) {
+            .hero-stage {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .hero-title-block {
+                position: static;
+                text-align: center;
+            }
+            .hero-title span {
+                padding-left: 0;
+            }
+        }
+
+        /* ==================== COUNCIL APP (OPENROUTER ORBITAL STYLE) ==================== */
+        #council-app {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: 10;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 28px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 6px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.45);
+        }
+
+        header h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--neon-blue), #a855f7, var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.8px;
+        }
+
+        p.subtitle {
+            font-size: 1.05rem;
+            color: #94a3b8;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .orbital-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1120px;
+            height: 440px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 4px 0 10px;
+        }
+
+        #councilCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .model-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            z-index: 10;
+        }
+
+        .model-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .model-pill .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .model-pill.active {
+            transform: translateY(-2px);
+            border-color: currentColor;
+            box-shadow: 0 0 18px rgba(0, 243, 255, 0.25);
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .glass-panel {
+            width: 92%;
+            max-width: 980px;
+            min-height: 230px;
+            background: rgba(13, 19, 33, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 45px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            z-index: 10;
+            position: relative;
+        }
+
+        .controls {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: rgba(6, 11, 20, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: #fff;
+            font-size: 0.98rem;
+            outline: none;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 18px rgba(0, 243, 255, 0.22);
+        }
+
+        button#askBtn {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            border-radius: 12px;
+            padding: 15px 32px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button#askBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 22px rgba(188, 19, 254, 0.55);
+        }
+
+        button#askBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .response-area {
+            background: rgba(5, 9, 18, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 18px 20px;
+            color: #cbd5e1;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .loading {
+            color: var(--neon-blue);
+            font-style: italic;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-lines">
+        <div class="bg-line" style="top: 20%; animation-duration: 15s;"></div>
+        <div class="bg-line" style="top: 50%; animation-duration: 20s; animation-direction: reverse;"></div>
+        <div class="bg-line" style="top: 80%; animation-duration: 10s;"></div>
+    </div>
+
+    <!-- ==================== СТАРТОВИЙ ЕКРАН (HERO) ==================== -->
+    <div id="hero-section">
+        <div class="hero-topbar">
+            <div class="brand-logo">
+                <div class="brand-badge">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                        <path d="M5 10L10.5 23L16 12L21.5 23L27 9" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M23 9H27V13" stroke="#f5c451" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="brand-name">WORKSCUT</span>
+            </div>
+        </div>
+
+        <div class="hero-stage">
+            <svg class="cyber-backdrop" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="cyanBeamLeft" x1="0" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+                        <stop offset="65%" stop-color="#00e5ff" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="cyanBeamRight" x1="720" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.95"/>
+                        <stop offset="35%" stop-color="#00e5ff" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+                    </linearGradient>
+                    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+                        <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                    </filter>
+                </defs>
+
+                <path d="M60 232 H345 L395 204 H478" stroke="url(#cyanBeamLeft)" stroke-width="2" filter="url(#softGlow)"/>
+                <path d="M110 260 H472" stroke="#f5c451" stroke-opacity="0.75" stroke-width="1.6"/>
+                <path d="M85 288 H345 L395 316 H478" stroke="url(#cyanBeamLeft)" stroke-width="2"/>
+
+                <path d="M722 222 H835 L885 194 H1140" stroke="url(#cyanBeamRight)" stroke-width="2" filter="url(#softGlow)"/>
+                <path d="M728 260 H1165" stroke="#f5c451" stroke-opacity="0.75" stroke-width="1.6"/>
+                <path d="M722 298 H845 L895 328 H1130" stroke="url(#cyanBeamRight)" stroke-width="2"/>
+
+                <circle cx="600" cy="260" r="146" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.2"/>
+                <g class="spin-slow" transform="translate(600, 260)">
+                    <circle cx="0" cy="0" r="172" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="10 9"/>
+                </g>
+
+                <g transform="translate(600, 56)" filter="url(#softGlow)">
+                    <circle cx="0" cy="0" r="21" fill="#071528" stroke="#f5c451" stroke-width="2"/>
+                    <path d="M-6 7 C-8 3 -8 -2 -5 -6 C-2 -9 2 -9 5 -6 C8 -2 8 3 6 7 Z" fill="rgba(245, 196, 81, 0.22)" stroke="#ffd166" stroke-width="1.5"/>
+                    <line x1="-4" y1="10" x2="4" y2="10" stroke="#ffd166" stroke-width="1.6"/>
+                    <line x1="0" y1="-31" x2="0" y2="-25" stroke="#ffd166" stroke-width="1.6"/>
+                    <line x1="-22" y1="-21" x2="-17" y2="-16" stroke="#ffd166" stroke-width="1.6"/>
+                    <line x1="22" y1="-21" x2="17" y2="-16" stroke="#ffd166" stroke-width="1.6"/>
+                </g>
+
+                <g transform="translate(362, 260)" filter="url(#softGlow)">
+                    <circle cx="0" cy="0" r="23" fill="#071528" stroke="#f5c451" stroke-width="2"/>
+                    <path d="M-6 8 C-9 3 -8 -3 -5 -6 C-2 -9 2 -9 5 -6 C8 -3 9 3 6 8 Z" fill="rgba(245, 196, 81, 0.22)" stroke="#ffd166" stroke-width="1.5"/>
+                    <line x1="-4" y1="11" x2="4" y2="11" stroke="#ffd166" stroke-width="1.6"/>
+                </g>
+
+                <g transform="translate(780, 260)" filter="url(#softGlow)">
+                    <circle cx="0" cy="0" r="32" fill="#071528" stroke="#22d3ee" stroke-width="2"/>
+                    <circle cx="-3" cy="-3" r="11" stroke="#ffd166" stroke-width="2"/>
+                    <line x1="5" y1="5" x2="14" y2="14" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+            </svg>
+
+            <div class="globe-centerpiece">
+                <div class="magnifier-ring"></div>
+                <div class="magnifier-handle"></div>
+                <canvas id="globeCanvas" width="452" height="452"></canvas>
+            </div>
+
+            <div class="hero-title-block">
+                <h1 class="hero-title">
+                    GLOBAL CAREER
+                    <span>NAVIGATOR</span>
+                </h1>
+            </div>
+        </div>
+
+        <div class="hero-footer">
+            <div class="hero-subtitle-main">
+                FINDING YOUR NEXT OPPORTUNITY ACROSS ALL ROLES IN HAMBURG.
+            </div>
+            <div class="hero-subtitle-tech">
+                MULTI-SOURCE SEARCH (<strong>INDEED, GLASSDOOR, ARBEITSAGENTUR</strong>) &amp; AI ANALYSIS BY <strong>ANYTHINGLLM</strong> • POWERED BY <strong>LOCAL OLLAMA</strong>
+            </div>
+            <button class="start-btn" onclick="startPipeline()">STARTING PIPELINE...</button>
+        </div>
+    </div>
+
+    <!-- ==================== ОСНОВНИЙ ІНТЕРФЕЙС РАДИ (OPENROUTER ORBITAL NETWORK) ==================== -->
+    <div id="council-app">
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon">W</div>
+                <h1>WorkScout Council</h1>
+            </div>
+            <p class="subtitle">Your 100% Offline Multi-Model AI Advisory Board.</p>
+        </header>
+
+        <div class="orbital-stage">
+            <canvas id="councilCanvas"></canvas>
+        </div>
+
+        <div class="model-pills">
+            <div class="model-pill" id="pill-ollama" style="color: #00ff88;"><span class="dot"></span>OLLAMA · QWEN-CODER-7B</div>
+            <div class="model-pill" id="pill-analyst" style="color: #00f3ff;"><span class="dot"></span>ANALYST · JOB MATCHING</div>
+            <div class="model-pill" id="pill-auditor" style="color: #ffd166;"><span class="dot"></span>AUDITOR · RISK &amp; STACK</div>
+            <div class="model-pill" id="pill-coach" style="color: #c084fc;"><span class="dot"></span>COACH · STRATEGY</div>
+            <div class="model-pill" id="pill-critic" style="color: #ff3366;"><span class="dot"></span>CRITIC · RED FLAGS</div>
+        </div>
+
+        <div class="glass-panel">
+            <div class="controls">
+                <input type="text" id="queryInput" placeholder="Ask the Council a question (e.g., Evaluate a Data Analyst job in Hamburg)">
+                <button id="askBtn" onclick="askCouncil()">Ask</button>
+            </div>
+            <div class="response-area" id="responseArea">
+                > System ready. Ask a question...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. ЖИВИЙ 3D-ГЛОБУС НА ЗАСТАВЦІ
+           ========================================================= */
+        (function initGlobe() {
+            const canvas = document.getElementById('globeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const radius = w * 0.485;
+
+            const texW = 512;
+            const texH = 256;
+            const earthTex = new Uint8ClampedArray(texW * texH * 4);
+            const cloudTex = new Uint8ClampedArray(texW * texH);
+
+            const continents = [
+                [[-168,65],[-155,71],[-135,69],[-115,72],[-95,73],[-78,72],[-62,60],[-55,48],[-67,44],[-76,35],[-81,25],[-88,21],[-97,19],[-105,21],[-114,31],[-123,45],[-135,57],[-155,58]],
+                [[-52,60],[-42,64],[-22,74],[-25,81],[-48,82],[-65,76],[-56,68]],
+                [[-78,9],[-62,10],[-50,2],[-35,-6],[-38,-14],[-43,-23],[-52,-31],[-58,-38],[-66,-46],[-68,-54],[-74,-50],[-75,-36],[-71,-18],[-81,-5]],
+                [[-9,37],[-9,43],[-2,47],[2,51],[8,54],[11,58],[6,61],[15,68],[28,71],[41,67],[55,65],[48,52],[38,46],[28,41],[23,37],[15,38],[12,44],[3,42],[-5,36]],
+                [[-10,51],[-6,58],[0,58],[2,51],[-5,50]],
+                [[-17,15],[-12,24],[-6,35],[10,37],[11,33],[25,32],[33,30],[43,12],[51,11],[42,-5],[40,-16],[35,-25],[27,-33],[18,-34],[13,-18],[11,-5],[9,4],[2,6],[-8,5],[-16,11]],
+                [[44,-25],[50,-13],[47,-12],[43,-22]],
+                [[41,43],[50,30],[56,26],[68,24],[73,15],[78,8],[88,22],[98,16],[105,10],[109,20],[121,31],[122,40],[135,45],[142,53],[162,60],[172,65],[145,70],[105,76],[72,72],[55,66],[42,65]],
+                [[130,31],[141,41],[144,44],[139,35]],
+                [[96,4],[106,-6],[120,-8],[135,-5],[125,1],[104,1]],
+                [[114,-22],[123,-17],[131,-12],[136,-15],[143,-12],[150,-24],[153,-31],[147,-38],[137,-35],[129,-32],[115,-34]],
+                [[167,-46],[174,-41],[177,-37],[172,-43]]
+            ];
+
+            function pointInPoly(lon, lat, poly) {
+                let inside = false;
+                for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                    const xi = poly[i][0], yi = poly[i][1];
+                    const xj = poly[j][0], yj = poly[j][1];
+                    const intersect = ((yi > lat) !== (yj > lat)) &&
+                        (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-9) + xi);
+                    if (intersect) inside = !inside;
+                }
+                return inside;
+            }
+
+            function fbm(x, y, z, octaves) {
+                let val = 0, amp = 0.5, freq = 1.0;
+                for (let i = 0; i < octaves; i++) {
+                    const n = Math.sin(x * freq * 3.1 + Math.cos(y * freq * 2.7)) *
+                              Math.cos(z * freq * 3.3 + Math.sin(x * freq * 2.1));
+                    val += n * amp;
+                    freq *= 2.15;
+                    amp *= 0.5;
+                }
+                return val;
+            }
+
+            for (let y = 0; y < texH; y++) {
+                const lat = 90 - (y / texH) * 180;
+                const latRad = (lat * Math.PI) / 180;
+                const cosLat = Math.cos(latRad);
+                const sinLat = Math.sin(latRad);
+
+                for (let x = 0; x < texW; x++) {
+                    const lon = -180 + (x / texW) * 360;
+                    const lonRad = (lon * Math.PI) / 180;
+
+                    const sx = cosLat * Math.sin(lonRad);
+                    const sy = sinLat;
+                    const sz = cosLat * Math.cos(lonRad);
+
+                    const detail = fbm(sx * 2.4, sy * 2.4, sz * 2.4, 4);
+                    const micro = fbm(sx * 7.5, sy * 7.5, sz * 7.5, 3);
+
+                    let isLand = false;
+                    for (let c = 0; c < continents.length; c++) {
+                        if (pointInPoly(lon + detail * 6.5, lat + micro * 4.0, continents[c])) {
+                            isLand = true;
+                            break;
+                        }
+                    }
+
+                    const idx = (y * texW + x) * 4;
+                    const absLat = Math.abs(lat + detail * 4);
+
+                    if (absLat > 76) {
+                        earthTex[idx] = 232;
+                        earthTex[idx + 1] = 242;
+                        earthTex[idx + 2] = 250;
+                    } else if (isLand) {
+                        const desertBelt = Math.exp(-Math.pow((absLat - 23) / 9, 2)) * (detail > -0.15 ? 1 : 0);
+                        const mountain = Math.max(0, detail * 1.4 + micro * 0.6);
+
+                        let r = 34 + desertBelt * 155 + mountain * 65;
+                        let g = 112 + desertBelt * 58 + mountain * 52;
+                        let b = 52 + desertBelt * 42 + mountain * 48;
+
+                        if (mountain > 0.68) {
+                            r = 215; g = 225; b = 235;
+                        }
+
+                        earthTex[idx] = Math.min(255, Math.max(0, r));
+                        earthTex[idx + 1] = Math.min(255, Math.max(0, g));
+                        earthTex[idx + 2] = Math.min(255, Math.max(0, b));
+                    } else {
+                        const shelf = Math.max(0, 0.25 + detail * 0.45);
+                        earthTex[idx] = 8 + shelf * 26;
+                        earthTex[idx + 1] = 48 + shelf * 85;
+                        earthTex[idx + 2] = 115 + shelf * 95;
+                    }
+                    earthTex[idx + 3] = 255;
+
+                    const swirl = fbm(sx * 2.2 + sy * 0.8, sy * 3.1, sz * 2.2 - sy * 0.8, 4);
+                    const cloudDensity = Math.max(0, (swirl - 0.06) * 2.3);
+                    cloudTex[y * texW + x] = Math.min(255, cloudDensity * 255);
+                }
+            }
+
+            const renderSize = 220;
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = renderSize;
+            offCanvas.height = renderSize;
+            const offCtx = offCanvas.getContext('2d');
+            const imgData = offCtx.createImageData(renderSize, renderSize);
+            const pixels = imgData.data;
+
+            const lx = -0.58, ly = -0.45, lz = 0.68;
+            const lLen = Math.hypot(lx, ly, lz);
+            const sunX = lx / lLen, sunY = ly / lLen, sunZ = lz / lLen;
+
+            let earthRot = -0.25;
+            let cloudRot = -0.15;
+
+            function renderFrame() {
+                const half = renderSize / 2;
+                const rSphere = half - 2;
+
+                for (let py = 0; py < renderSize; py++) {
+                    const ny = (py - half) / rSphere;
+                    const ny2 = ny * ny;
+
+                    for (let px = 0; px < renderSize; px++) {
+                        const nx = (px - half) / rSphere;
+                        const d2 = nx * nx + ny2;
+                        const pIdx = (py * renderSize + px) * 4;
+
+                        if (d2 > 1.0) {
+                            pixels[pIdx + 3] = 0;
+                            continue;
+                        }
+
+                        const nz = Math.sqrt(1.0 - d2);
+
+                        const tilt = 0.32;
+                        const cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+                        const ty = ny * cosT - nz * sinT;
+                        const tz = ny * sinT + nz * cosT;
+
+                        const lat = Math.asin(Math.max(-1, Math.min(1, -ty)));
+                        const lon = Math.atan2(nx, tz);
+
+                        let u = ((lon + earthRot) / (Math.PI * 2)) % 1;
+                        if (u < 0) u += 1;
+                        const v = 0.5 - lat / Math.PI;
+
+                        const tx = Math.min(texW - 1, Math.floor(u * texW));
+                        const tyIdx = Math.min(texH - 1, Math.floor(v * texH));
+                        const tIdx = (tyIdx * texW + tx) * 4;
+
+                        let cu = ((lon + cloudRot) / (Math.PI * 2)) % 1;
+                        if (cu < 0) cu += 1;
+                        const ctxIdx = Math.min(texW - 1, Math.floor(cu * texW));
+                        const cloudAlpha = cloudTex[tyIdx * texW + ctxIdx] / 255;
+
+                        const dot = nx * sunX + ny * sunY + nz * sunZ;
+                        const dayLight = Math.max(0.08, Math.min(1.18, dot * 1.15 + 0.18));
+
+                        let r = earthTex[tIdx] * (1 - cloudAlpha * 0.85) + 250 * (cloudAlpha * 0.85);
+                        let g = earthTex[tIdx + 1] * (1 - cloudAlpha * 0.85) + 252 * (cloudAlpha * 0.85);
+                        let b = earthTex[tIdx + 2] * (1 - cloudAlpha * 0.85) + 255 * (cloudAlpha * 0.85);
+
+                        r *= dayLight;
+                        g *= dayLight;
+                        b *= dayLight;
+
+                        const rim = Math.pow(1.0 - nz, 3.2);
+                        const rimLight = Math.max(0.15, dot + 0.45);
+                        r += 55 * rim * rimLight;
+                        g += 165 * rim * rimLight;
+                        b += 255 * rim * rimLight;
+
+                        const edgeAlpha = d2 > 0.97 ? Math.max(0, (1.0 - d2) / 0.03) : 1.0;
+
+                        pixels[pIdx] = Math.min(255, r);
+                        pixels[pIdx + 1] = Math.min(255, g);
+                        pixels[pIdx + 2] = Math.min(255, b);
+                        pixels[pIdx + 3] = Math.round(edgeAlpha * 255);
+                    }
+                }
+
+                offCtx.putImageData(imgData, 0, 0);
+
+                ctx.clearRect(0, 0, w, h);
+                ctx.drawImage(offCanvas, cx - radius, cy - radius, radius * 2, radius * 2);
+
+                const halo = ctx.createRadialGradient(cx, cy, radius * 0.94, cx, cy, radius * 1.05);
+                halo.addColorStop(0, 'rgba(56, 189, 248, 0.32)');
+                halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius * 1.05, 0, Math.PI * 2);
+                ctx.fill();
+
+                earthRot += 0.0022;
+                cloudRot += 0.0031;
+                requestAnimationFrame(renderFrame);
+            }
+
+            renderFrame();
+        })();
+
+        /* =========================================================
+           2. 3D ОРБІТАЛЬНА МЕРЕЖА В СТИЛІ OPENROUTER (WORKSCUT COUNCIL)
+           ========================================================= */
+        let councilThinking = false;
+        let councilAnimStarted = false;
+        let forceCouncilResize = null;
+
+        function initCouncilNetwork() {
+            const canvas = document.getElementById('councilCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0, dpr = 1;
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = Math.max(320, rect.width);
+                height = Math.max(280, rect.height);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            forceCouncilResize = resize;
+            resize();
+
+            if (councilAnimStarted) return;
+            councilAnimStarted = true;
+
+            window.addEventListener('resize', resize);
+
+            const agents = [
+                { id: 'ollama',  name: 'OLLAMA',  sub: 'qwen-7b', color: '#00ff88', icon: '🦙', orbitRx: 0.34, orbitRy: 0.27, tilt: -0.10, angle: -1.1, speed: 0.0028, satellites: 16 },
+                { id: 'analyst', name: 'ANALYST', sub: 'JobSpy',  color: '#00f3ff', icon: '✦',  orbitRx: 0.41, orbitRy: 0.34, tilt:  0.08, angle:  0.3, speed: 0.0023, satellites: 20 },
+                { id: 'auditor', name: 'AUDITOR', sub: 'RAG',     color: '#ffd166', icon: '🛡️', orbitRx: 0.27, orbitRy: 0.21, tilt: -0.06, angle:  1.2, speed: 0.0030, satellites: 14 },
+                { id: 'coach',   name: 'COACH',   sub: 'Career',  color: '#c084fc', icon: '◈',  orbitRx: 0.44, orbitRy: 0.36, tilt:  0.12, angle:  2.5, speed: 0.0024, satellites: 18 },
+                { id: 'critic',  name: 'CRITIC',  sub: 'Verify',  color: '#ff3366', icon: '⚡', orbitRx: 0.31, orbitRy: 0.24, tilt: -0.14, angle:  4.2, speed: 0.0032, satellites: 14 },
+                { id: 'src1',    name: 'INDEED',  sub: '',        color: '#38bdf8', icon: 'in', orbitRx: 0.46, orbitRy: 0.38, tilt:  0.05, angle:  3.5, speed: 0.0018, satellites: 10, minor: true },
+                { id: 'src2',    name: 'ARBEIT',  sub: '',        color: '#7dd3fc', icon: 'BA', orbitRx: 0.45, orbitRy: 0.37, tilt: -0.09, angle:  5.4, speed: 0.0020, satellites: 10, minor: true }
+            ];
+
+            agents.forEach((ag, aIdx) => {
+                ag.nodes = [];
+                for (let i = 0; i < ag.satellites; i++) {
+                    const theta = (i / ag.satellites) * Math.PI * 2 + (aIdx * 0.7);
+                    const dist = (ag.minor ? 20 : 26) + ((i * 17) % (ag.minor ? 22 : 36));
+                    ag.nodes.push({
+                        dx: Math.cos(theta) * dist * 1.25,
+                        dy: Math.sin(theta) * dist * 0.68,
+                        r: (i % 4 === 0) ? 3.0 : (i % 2 === 0 ? 2.0 : 1.2),
+                        ring: i % 7 === 0,
+                        accent: i % 5 === 0
+                    });
+                }
+            });
+
+            const dust = Array.from({ length: 42 }, (_, i) => ({
+                x: ((i * 73) % 100) / 100,
+                y: ((i * 41) % 100) / 100,
+                r: (i % 3 === 0) ? 1.5 : 0.9,
+                a: 0.15 + (i % 5) * 0.06
+            }));
+
+            function getOrbitPos(cx, cy, rx, ry, tilt, angle) {
+                const x0 = Math.cos(angle) * rx;
+                const y0 = Math.sin(angle) * ry;
+                const cosT = Math.cos(tilt);
+                const sinT = Math.sin(tilt);
+                return {
+                    x: cx + (x0 * cosT - y0 * sinT),
+                    y: cy + (x0 * sinT + y0 * cosT),
+                    depth: Math.sin(angle)
+                };
+            }
+
+            function drawOrbitRing(cx, cy, rx, ry, tilt, alpha) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(tilt);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawCentralCore(cx, cy, t) {
+                const pulse = 1 + Math.sin(t * 2.2) * 0.03;
+                const R = 46 * pulse;
+
+                const glow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 2.4);
+                glow.addColorStop(0, 'rgba(0, 243, 255, 0.32)');
+                glow.addColorStop(0.5, 'rgba(188, 19, 254, 0.14)');
+                glow.addColorStop(1, 'rgba(6, 11, 20, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(cx, cy, R * 2.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                ctx.beginPath();
+                ctx.arc(3, 6, R, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+                ctx.fill();
+
+                const irid = ctx.createLinearGradient(-R, -R, R, R);
+                irid.addColorStop(0, '#e0f2fe');
+                irid.addColorStop(0.28, '#38bdf8');
+                irid.addColorStop(0.55, '#c084fc');
+                irid.addColorStop(0.82, '#22d3ee');
+                irid.addColorStop(1, '#ffd166');
+
+                ctx.beginPath();
+                ctx.arc(0, 0, R, 0, Math.PI * 2);
+                ctx.fillStyle = irid;
+                ctx.fill();
+
+                const innerGrad = ctx.createRadialGradient(-6, -6, 4, 0, 0, R * 0.68);
+                innerGrad.addColorStop(0, '#0f172a');
+                innerGrad.addColorStop(1, '#040812');
+                ctx.beginPath();
+                ctx.arc(0, 0, R * 0.66, 0, Math.PI * 2);
+                ctx.fillStyle = innerGrad;
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(-15, -8);
+                ctx.lineTo(-8, 10);
+                ctx.lineTo(0, -4);
+                ctx.lineTo(8, 10);
+                ctx.lineTo(15, -8);
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3.2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.shadowColor = '#00f3ff';
+                ctx.shadowBlur = 12;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            // Луч от узла строго к центру ядра (cx, cy) в мировых координатах
+            function drawRoutingBeamToCore(ag, pos, cx, cy, t) {
+                if (!councilThinking || ag.minor) return;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                ctx.lineTo(cx, cy);
+                ctx.strokeStyle = ag.color;
+                ctx.globalAlpha = 0.28;
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+                const progress = (t * 1.35 + ag.angle * 0.3) % 1;
+                const bx = pos.x + (cx - pos.x) * progress;
+                const by = pos.y + (cy - pos.y) * progress;
+
+                ctx.globalAlpha = 0.95;
+                ctx.beginPath();
+                ctx.arc(bx, by, 4, 0, Math.PI * 2);
+                ctx.fillStyle = ag.color;
+                ctx.shadowColor = ag.color;
+                ctx.shadowBlur = 12;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawAgentCluster(ag, pos, t) {
+                const scale = 0.86 + (pos.depth + 1) * 0.12;
+                const alpha = 0.72 + (pos.depth + 1) * 0.14;
+
+                ctx.save();
+                ctx.translate(pos.x, pos.y);
+                ctx.scale(scale, scale);
+
+                ag.nodes.forEach((n, idx) => {
+                    const wobble = Math.sin(t * 1.8 + idx) * 1.6;
+                    const nx = n.dx + wobble;
+                    const ny = n.dy - wobble * 0.5;
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(nx, ny);
+                    ctx.strokeStyle = n.accent
+                        ? `rgba(125, 211, 252, ${0.26 * alpha})`
+                        : `rgba(148, 163, 184, ${0.14 * alpha})`;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
+                    ctx.fillStyle = n.accent ? ag.color : `rgba(148, 163, 184, ${0.55 * alpha})`;
+                    ctx.fill();
+
+                    if (n.ring) {
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, n.r + 4.5, 0, Math.PI * 2);
+                        ctx.strokeStyle = ag.color;
+                        ctx.globalAlpha = 0.42 * alpha;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                    }
+                });
+
+                const nodeR = ag.minor ? 16 : 22;
+
+                if (councilThinking && !ag.minor) {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, nodeR + 8 + Math.sin(t * 8) * 3, 0, Math.PI * 2);
+                    ctx.strokeStyle = ag.color;
+                    ctx.globalAlpha = 0.5;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.globalAlpha = 1;
+                }
+
+                ctx.beginPath();
+                ctx.arc(0, 0, nodeR, 0, Math.PI * 2);
+                ctx.fillStyle = '#091224';
+                ctx.fill();
+                ctx.lineWidth = ag.minor ? 1.5 : 2.2;
+                ctx.strokeStyle = ag.color;
+                ctx.shadowColor = ag.color;
+                ctx.shadowBlur = councilThinking ? 18 : 10;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = ag.minor ? '700 10px Inter, sans-serif' : '600 15px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(ag.icon, 0, 1);
+
+                if (!ag.minor) {
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = '700 10px Inter, sans-serif';
+                    ctx.fillText(ag.name, 0, nodeR + 13);
+
+                    if (ag.sub) {
+                        ctx.fillStyle = '#94a3b8';
+                        ctx.font = '500 8.5px Inter, sans-serif';
+                        ctx.fillText(ag.sub, 0, nodeR + 24);
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            function render() {
+                const t = performance.now() * 0.001;
+                ctx.clearRect(0, 0, width, height);
+
+                const cx = width / 2;
+                const cy = height / 2;
+
+                dust.forEach(d => {
+                    ctx.beginPath();
+                    ctx.arc(d.x * width, d.y * height, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(148, 163, 184, ${d.a})`;
+                    ctx.fill();
+                });
+
+                drawOrbitRing(cx, cy, width * 0.27, height * 0.21, -0.06, 0.14);
+                drawOrbitRing(cx, cy, width * 0.34, height * 0.27, -0.10, 0.18);
+                drawOrbitRing(cx, cy, width * 0.41, height * 0.34,  0.08, 0.15);
+                drawOrbitRing(cx, cy, width * 0.46, height * 0.38,  0.05, 0.09);
+
+                const speedMult = councilThinking ? 2.4 : 1.0;
+                const items = agents.map(ag => {
+                    ag.angle += ag.speed * speedMult;
+                    const pos = getOrbitPos(
+                        cx,
+                        cy,
+                        width * ag.orbitRx,
+                        height * ag.orbitRy,
+                        ag.tilt,
+                        ag.angle
+                    );
+                    return { ag, pos };
+                });
+
+                const backItems = items.filter(it => it.pos.depth < 0).sort((a, b) => a.pos.depth - b.pos.depth);
+                const frontItems = items.filter(it => it.pos.depth >= 0).sort((a, b) => a.pos.depth - b.pos.depth);
+
+                backItems.forEach(it => {
+                    drawRoutingBeamToCore(it.ag, it.pos, cx, cy, t);
+                    drawAgentCluster(it.ag, it.pos, t);
+                });
+
+                drawCentralCore(cx, cy, t);
+
+                frontItems.forEach(it => {
+                    drawRoutingBeamToCore(it.ag, it.pos, cx, cy, t);
+                    drawAgentCluster(it.ag, it.pos, t);
+                });
+
+                requestAnimationFrame(render);
+            }
+
+            render();
+        }
+
+        function startPipeline() {
+            document.getElementById('hero-section').classList.add('hidden');
+            const app = document.getElementById('council-app');
+            app.style.display = 'flex';
+            requestAnimationFrame(() => {
+                app.style.opacity = '1';
+                initCouncilNetwork();
+                if (typeof forceCouncilResize === 'function') {
+                    setTimeout(forceCouncilResize, 50);
+                }
+            });
+        }
+
+        /* --- Запит до бекенду --- */
+        async function askCouncil() {
+            const query = document.getElementById('queryInput').value;
+            if (!query) return;
+
+            const btn = document.getElementById('askBtn');
+            const responseArea = document.getElementById('responseArea');
+            const pills = document.querySelectorAll('.model-pill');
+
+            btn.disabled = true;
+            councilThinking = true;
+            pills.forEach(p => p.classList.add('active'));
+            responseArea.innerHTML = '<span class="loading">> Routing query across local AI Council nodes... (This may take up to 1 minute)</span>';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+
+                const data = await response.json();
+                responseArea.textContent = data.answer;
+
+            } catch (error) {
+                responseArea.innerHTML = `> ⚠️ Backend connection error.\n\nMake sure the Python server (server.py) is running.\n\nDetails: ${error.message}`;
+            } finally {
+                btn.disabled = false;
+                councilThinking = false;
+                pills.forEach(p => p.classList.remove('active'));
+            }
+        }
+    </script>
+</body>
+</html>
