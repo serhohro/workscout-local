@@ -39,7 +39,8 @@ A fully offline, privacy-first automated pipeline for searching, evaluating, and
 
 ## Quick Start Guide
 
-Video Demonstration: Watch how the pipeline works on [YouTube](https://youtu.be/tjVa1oLtWTs).
+- **Pipeline Overview:** Watch how the pipeline works on [YouTube](https://youtu.be/tjVa1oLtWTs).
+- **v1.1.0 Council Mode & Web UI:** Watch the release walkthrough on [YouTube](https://youtu.be/7GvQQnDiSIo).
 
 ### Prerequisites
 
