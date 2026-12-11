@@ -2,6 +2,8 @@
 
 > **Author & Maintainer:** **Serhiy Hromyko** (`serhohro`)
 
+> **Demos:** [Pipeline Overview](https://youtu.be/tjVa1oLtWTs) · [v1.1.0 Council Mode & Web UI](https://youtu.be/7GvQQnDiSIo)
+
 A fully offline, privacy-first automated pipeline for searching, evaluating, and reporting on technical job openings (*Data Analyst*, *AI Data Analyst*, *Analytics Engineer*, *Python Developer*, *DevOps*) in Hamburg, paired with a general-purpose local AI Q&A and council workflow. The stack integrates the **Ollama** engine, **AnythingLLM** API, local Python automation scripts, and optional web/CLI council components (`index.html`, `server.py`, `council_agent.py`, `start_council_web.bat`) to parse job listings, generate structured Markdown reports with direct links, evaluate role compatibility, and answer open-ended technical or research questions locally.
 
 ## Operating Modes
